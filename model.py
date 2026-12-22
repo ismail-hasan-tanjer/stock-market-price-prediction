@@ -2,6 +2,8 @@
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 FEATURES = ["Open", "High", "Low", "Close", "Volume", "SMA20", "SMA50", "RSI"]
 
@@ -18,6 +20,15 @@ def add_technical_indicators(df):
     return df
 
 
+def make_model():
+    """Linear regression on standardised features.
+
+    Volume is millions of times larger than the other features. Without scaling,
+    the solver treats most of the price features as redundant and drops them.
+    """
+    return make_pipeline(StandardScaler(), LinearRegression())
+
+
 def train_and_evaluate(prices, test_size=0.2):
     """Train on the older days, test on the newest ones.
 
@@ -30,7 +41,7 @@ def train_and_evaluate(prices, test_size=0.2):
     split = int(len(df) * (1 - test_size))
     train, test = df.iloc[:split], df.iloc[split:]
 
-    model = LinearRegression().fit(train[FEATURES], train["Target"])
+    model = make_model().fit(train[FEATURES], train["Target"])
     results = test[["Close", "Target"]].rename(columns={"Close": "Naive", "Target": "Actual"})
     results["Predicted"] = model.predict(test[FEATURES])
 
