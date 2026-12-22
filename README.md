@@ -27,7 +27,7 @@ Trained on daily prices from January 2020, tested on the newest 20% of days (341
 
 ```sh
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Pick a ticker and date range in the sidebar.

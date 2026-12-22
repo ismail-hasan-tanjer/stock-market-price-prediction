@@ -37,6 +37,9 @@ def main():
     ticker = st.sidebar.text_input("Stock ticker", value="AAPL").strip().upper()
     start_date = st.sidebar.date_input("Start date", datetime.date(2020, 1, 1))
     end_date = st.sidebar.date_input("End date", datetime.date.today())
+    if len(ticker.replace(",", " ").split()) != 1:
+        st.error("Enter one stock ticker, for example AAPL.")
+        return
     if start_date >= end_date:
         st.error("End date must be after the start date.")
         return
