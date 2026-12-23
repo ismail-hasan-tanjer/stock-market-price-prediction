@@ -1,5 +1,7 @@
 # Next-Day Stock Price Prediction
 
+[![tests](https://github.com/ismail-hasan-tanjer/stock-market-price-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/ismail-hasan-tanjer/stock-market-price-prediction/actions/workflows/tests.yml)
+
 A Streamlit app that downloads daily prices, trains a linear regression to predict the next day's close, and compares it with a naive forecast.
 
 ## Results
@@ -26,6 +28,22 @@ Trained on daily prices from January 2020, tested on the newest 20% of days (341
 
 Across the three stocks and eight periods, the price model beats the naive forecast in 1 of 24 tests and the return model in 2 of 24, each time by about 1% or less. Daily prices and volume alone do not give a usable edge here.
 
+### What can be predicted: volatility
+
+Price moves are close to random, but calm and nervous periods tend to last. `volatility.py` predicts how much the price will swing tomorrow, measured from the daily high and low, with a linear model on the volatility of the last day, week and month (a HAR model).
+
+| Stock | Model error | 22-day average | Today's value | Periods where the model beats both |
+|---|---|---|---|---|
+| AAPL | **0.392** | 0.424 | 0.490 | 8 of 8 |
+| MSFT | **0.367** | 0.394 | 0.470 | 8 of 8 |
+| KO | **0.254** | 0.265 | 0.317 | 7 of 8 |
+
+Errors are mean absolute errors in percentage points of daily volatility, averaged over eight walk-forward periods.
+
+![Volatility forecast error in eight periods for AAPL, MSFT and KO](volatility.png)
+
+The model beats both simple forecasts in 23 of 24 tests. The gain over the 22-day average is modest, 4% to 8%. It says how large tomorrow's move may be, not its direction.
+
 ## Method
 
 - **Features:** open, high, low, close, volume, 20- and 50-day moving averages, and 14-day RSI.
@@ -39,10 +57,12 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Pick a ticker and date range in the sidebar. To repeat the backtest:
+Pick a ticker and date range in the sidebar. To repeat the backtests and run the tests:
 
 ```sh
 python backtest.py AAPL MSFT KO
+python volatility.py AAPL MSFT KO
+python -m unittest
 ```
 
 ## Files
@@ -52,10 +72,12 @@ python backtest.py AAPL MSFT KO
 | `app.py` | Streamlit interface and data download |
 | `model.py` | Features, training and evaluation |
 | `backtest.py` | Walk-forward test over eight periods |
+| `volatility.py`, `volatility.json` | Volatility forecast and its scores |
+| `test_project.py` | Unit tests, run on every push |
 
 ## Next steps
 
 - Add information beyond price history, such as earnings dates or market indices.
-- Predict volatility, which is usually easier to forecast than direction.
+- Show the volatility forecast in the app.
 
 For learning only, not investment advice.

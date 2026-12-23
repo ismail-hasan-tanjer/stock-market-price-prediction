@@ -1,0 +1,179 @@
+{
+  "AAPL": {
+    "mean_error": {
+      "Today's value": 0.4901,
+      "22-day average": 0.4243,
+      "Model": 0.3917
+    },
+    "windows": 8,
+    "model_beats_both": 8,
+    "by_window": [
+      {
+        "Start": "2020-11-06",
+        "Today's value": 0.531,
+        "22-day average": 0.444,
+        "Model": 0.4389
+      },
+      {
+        "Start": "2021-08-13",
+        "Today's value": 0.5098,
+        "22-day average": 0.466,
+        "Model": 0.4237
+      },
+      {
+        "Start": "2022-05-18",
+        "Today's value": 0.6318,
+        "22-day average": 0.5076,
+        "Model": 0.4753
+      },
+      {
+        "Start": "2023-02-23",
+        "Today's value": 0.3501,
+        "22-day average": 0.2863,
+        "Model": 0.2791
+      },
+      {
+        "Start": "2023-11-28",
+        "Today's value": 0.3966,
+        "22-day average": 0.3655,
+        "Model": 0.3262
+      },
+      {
+        "Start": "2024-09-04",
+        "Today's value": 0.5296,
+        "22-day average": 0.5504,
+        "Model": 0.4474
+      },
+      {
+        "Start": "2025-06-11",
+        "Today's value": 0.5132,
+        "22-day average": 0.385,
+        "Model": 0.376
+      },
+      {
+        "Start": "2026-03-18",
+        "Today's value": 0.459,
+        "22-day average": 0.3895,
+        "Model": 0.3672
+      }
+    ]
+  },
+  "MSFT": {
+    "mean_error": {
+      "Today's value": 0.47,
+      "22-day average": 0.3941,
+      "Model": 0.367
+    },
+    "windows": 8,
+    "model_beats_both": 8,
+    "by_window": [
+      {
+        "Start": "2020-11-06",
+        "Today's value": 0.3493,
+        "22-day average": 0.3164,
+        "Model": 0.3078
+      },
+      {
+        "Start": "2021-08-13",
+        "Today's value": 0.5468,
+        "22-day average": 0.463,
+        "Model": 0.4301
+      },
+      {
+        "Start": "2022-05-18",
+        "Today's value": 0.5998,
+        "22-day average": 0.4715,
+        "Model": 0.4459
+      },
+      {
+        "Start": "2023-02-23",
+        "Today's value": 0.4621,
+        "22-day average": 0.3742,
+        "Model": 0.3473
+      },
+      {
+        "Start": "2023-11-28",
+        "Today's value": 0.3732,
+        "22-day average": 0.3167,
+        "Model": 0.2953
+      },
+      {
+        "Start": "2024-09-04",
+        "Today's value": 0.4165,
+        "22-day average": 0.414,
+        "Model": 0.3478
+      },
+      {
+        "Start": "2025-06-11",
+        "Today's value": 0.4039,
+        "22-day average": 0.3267,
+        "Model": 0.2992
+      },
+      {
+        "Start": "2026-03-18",
+        "Today's value": 0.6087,
+        "22-day average": 0.4704,
+        "Model": 0.4627
+      }
+    ]
+  },
+  "KO": {
+    "mean_error": {
+      "Today's value": 0.3174,
+      "22-day average": 0.2646,
+      "Model": 0.2544
+    },
+    "windows": 8,
+    "model_beats_both": 7,
+    "by_window": [
+      {
+        "Start": "2020-11-06",
+        "Today's value": 0.3037,
+        "22-day average": 0.2617,
+        "Model": 0.2617
+      },
+      {
+        "Start": "2021-08-13",
+        "Today's value": 0.3259,
+        "22-day average": 0.2881,
+        "Model": 0.2618
+      },
+      {
+        "Start": "2022-05-18",
+        "Today's value": 0.3774,
+        "22-day average": 0.2927,
+        "Model": 0.2888
+      },
+      {
+        "Start": "2023-02-23",
+        "Today's value": 0.2638,
+        "22-day average": 0.2227,
+        "Model": 0.2039
+      },
+      {
+        "Start": "2023-11-28",
+        "Today's value": 0.272,
+        "22-day average": 0.2282,
+        "Model": 0.2203
+      },
+      {
+        "Start": "2024-09-04",
+        "Today's value": 0.3529,
+        "22-day average": 0.3062,
+        "Model": 0.2897
+      },
+      {
+        "Start": "2025-06-11",
+        "Today's value": 0.272,
+        "22-day average": 0.2245,
+        "Model": 0.2191
+      },
+      {
+        "Start": "2026-03-18",
+        "Today's value": 0.3715,
+        "22-day average": 0.2922,
+        "Model": 0.2899
+      }
+    ]
+  }
+}
