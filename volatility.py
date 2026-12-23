@@ -22,15 +22,22 @@ from backtest import END, START, WINDOWS
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+FEATURES = ["Day", "Week", "Month"]
+# Parkinson volatility times this number is the day's high-low range.
+RANGE_FACTOR = np.sqrt(4 * np.log(2))
+
 
 def daily_volatility(prices):
     """Parkinson volatility of each day, in percent."""
     spread = np.log(prices["High"] / prices["Low"])
-    return 100 * spread / np.sqrt(4 * np.log(2))
+    return 100 * spread / RANGE_FACTOR
 
 
 def make_table(prices):
-    """Features known at today's close, and tomorrow's volatility as the target."""
+    """Features known at today's close, and tomorrow's volatility as the target.
+
+    The newest day has no target yet, so its target is blank.
+    """
     vol = daily_volatility(prices)
     log_vol = np.log(vol.clip(lower=0.01))
     return pd.DataFrame({
@@ -40,20 +47,29 @@ def make_table(prices):
         "Today": vol,
         "Average22": vol.rolling(22).mean(),
         "Target": vol.shift(-1),
-    }).dropna()
+    }).dropna(subset=FEATURES)
+
+
+def fit_model(table):
+    # Fitting the log predicts the median, which is what mean absolute error rewards.
+    return LinearRegression().fit(table[FEATURES], np.log(table["Target"].clip(lower=0.01)))
+
+
+def forecast_next(prices):
+    """Volatility forecast, in percent, for the trading day after the last row."""
+    table = make_table(prices)
+    model = fit_model(table.dropna())
+    return float(np.exp(model.predict(table[FEATURES].iloc[[-1]]))[0])
 
 
 def walk_forward(prices, windows=WINDOWS):
     """Mean absolute error of each forecast in each test window."""
-    df = make_table(prices)
-    features = ["Day", "Week", "Month"]
+    df = make_table(prices).dropna()
     rows = []
     # gap=1: the last training target would otherwise be the first test day's value.
     for train, test in TimeSeriesSplit(n_splits=windows, gap=1).split(df):
         old, new = df.iloc[train], df.iloc[test]
-        # Fitting the log predicts the median, which is what mean absolute error rewards.
-        model = LinearRegression().fit(old[features], np.log(old["Target"].clip(lower=0.01)))
-        forecast = np.exp(model.predict(new[features]))
+        forecast = np.exp(fit_model(old).predict(new[FEATURES]))
         rows.append({
             "Start": str(new.index[0].date()),
             "Today's value": float((new["Target"] - new["Today"]).abs().mean()),

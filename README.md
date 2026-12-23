@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/ismail-hasan-tanjer/stock-market-price-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/ismail-hasan-tanjer/stock-market-price-prediction/actions/workflows/tests.yml)
 
-A Streamlit app that downloads daily prices, trains a linear regression to predict the next day's close, and compares it with a naive forecast.
+A Streamlit app that downloads daily prices, trains a linear regression to predict the next day's close, and compares it with a naive forecast. It also forecasts how much the price may swing the next day.
 
 ## Results
 
@@ -42,7 +42,7 @@ Errors are mean absolute errors in percentage points of daily volatility, averag
 
 ![Volatility forecast error in eight periods for AAPL, MSFT and KO](volatility.png)
 
-The model beats both simple forecasts in 23 of 24 tests. The gain over the 22-day average is modest, 4% to 8%. It says how large tomorrow's move may be, not its direction.
+The model beats both simple forecasts in 23 of 24 tests. The gain over the 22-day average is modest, 4% to 8%. It says how large tomorrow's move may be, not its direction. The app shows this forecast for any ticker, next to its past error.
 
 ## Method
 
@@ -78,6 +78,5 @@ python -m unittest
 ## Next steps
 
 - Add information beyond price history, such as earnings dates or market indices.
-- Show the volatility forecast in the app.
 
 For learning only, not investment advice.

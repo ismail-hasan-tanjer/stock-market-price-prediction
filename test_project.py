@@ -40,6 +40,17 @@ class StockTests(unittest.TestCase):
         pd.testing.assert_series_equal(volatility.make_table(prices).loc[day, columns],
                                        volatility.make_table(changed).loc[day, columns])
 
+    def test_forecast_uses_the_newest_day_and_ignores_price_level(self):
+        prices = fake_prices()
+        forecast = volatility.forecast_next(prices)
+        columns = ["Open", "High", "Low", "Close"]
+        scaled = prices.copy()
+        scaled[columns] *= 10
+        self.assertAlmostEqual(volatility.forecast_next(scaled), forecast)
+        nervous = prices.copy()
+        nervous.iloc[-1, nervous.columns.get_loc("High")] *= 1.05
+        self.assertNotAlmostEqual(volatility.forecast_next(nervous), forecast)
+
     def test_both_backtests_return_every_window(self):
         self.assertEqual(len(backtest.walk_forward(fake_prices(), windows=4)), 4)
         self.assertEqual(len(volatility.walk_forward(fake_prices(), windows=4)), 4)
